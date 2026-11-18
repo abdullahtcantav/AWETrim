@@ -133,6 +133,7 @@ structure:
     relax_bridles: !!bool true
     # -- solver --
     canopy_slack_stiffness_ratio: !!float 1.0e-4  # never 0 on a canopy that can go slack
+    canopy_regularization: !!float 1.0e-12  # wrinkling energy rounding (Billow default); 1e-8 if a tip bay flip-flops
     relax_pull_force: !!float -100.0
     relax_settle_force: !!float -1.0
     relax_move_limit: !!float 0.25
