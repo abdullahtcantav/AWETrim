@@ -2,6 +2,16 @@
 
 ## Unreleased
 
+### Billow: the canopy's wrinkling regularisation is configurable
+
+- **`structure.billow.canopy_regularization`** (new, default 1e-12 = Billow's own,
+  unchanged) reaches `MembraneKernel.regularization`, which rounds the principal-strain
+  square root of the wrinkling (Pipkin) energy. On a new kite (Genetrix Hydra, 6 m/s)
+  a tip bay on the taut/wrinkled boundary switched mode between warm-started solves
+  and the coupled loop stalled on a ~22 N plateau whatever the relaxation; 1e-8
+  converged it and reproduced, to 1e-5, every 5 m/s state the default converges to.
+  LEI-V3: unchanged.
+
 ### Server: ROM forces at one state and the power-tape match to another model
 
 - `POST /aero_forces` (stateless) returns the ROM's lift and drag at one power tape
