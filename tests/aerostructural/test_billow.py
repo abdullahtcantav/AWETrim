@@ -321,17 +321,6 @@ def test_canopy_thickness_only_splits_the_stiffness_product(toy_geometry):
         np.testing.assert_allclose(params[:, 1] * params[:, 2], expected)
 
 
-def test_canopy_regularization_reaches_the_membrane_kernel(toy_geometry):
-    """The wrinkling energy's regularisation is a config key; its default is Billow's own."""
-    from billow.elements.membrane import MembraneKernel
-
-    assert sb.DEFAULTS["canopy_regularization"] == MembraneKernel().regularization
-    default = build(toy_geometry)
-    rounded = build(toy_geometry, canopy_regularization=1e-8)
-    assert default.model.element_set(sb.CANOPY).kernel.regularization == MembraneKernel().regularization
-    assert rounded.model.element_set(sb.CANOPY).kernel.regularization == 1e-8
-
-
 def test_default_canopy_is_a_real_fabric_not_a_spring_net_equivalent():
     """Guards the 2026-09-11 change away from the kite_fem net's 5000 N/m.
 

@@ -754,15 +754,6 @@ Four things the adapter has to do that are not obvious:
   frames > 90 degrees apart is warned about (Cayley singularity). Before
   2026-09-11 every Billow run used transported frames; `mirror_frames: false`
   reproduces them. See `docs/billow/integration.md` §8.6.
-- **The wrinkling energy's regularisation is a config key**
-  (`canopy_regularization`, Billow's `MembraneKernel.regularization`, default
-  Billow's 1e-12 = unchanged). It rounds the principal-strain square root of
-  the Pipkin energy. A canopy bay whose elements sit on the taut/wrinkled
-  boundary can make the coupled loop stall on a period-2 plateau, the bay
-  switching mode between warm-started solves (Genetrix Hydra, 6 m/s, first
-  steering step: ~22 N for any relaxation or Billow budget). 1e-8 converged
-  it in 13 calls and reproduced every state the default converges to;
-  `canopy_slack_stiffness_ratio` does not help, 1e-6 moves the answer ~1 %.
 - **`run_billow` is a whole solve, not one step.** With a `move_limit` each
   `MinimumEnergySolver.solve` is one trust-region step and `run_billow` walks
   them to force balance, terminating on the residual — IPOPT reports success for

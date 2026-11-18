@@ -106,16 +106,6 @@ DEFAULTS: dict[str, Any] = {
     "canopy_poisson_ratio": 0.3,
     "canopy_wrinkling": True,
     "canopy_slack_stiffness_ratio": 1e-4,
-    # Billow's MembraneKernel.regularization [strain^2]: added under the
-    # principal-strain square root of the wrinkling energy, it rounds the
-    # deviator below ~sqrt(value). The default is Billow's own (1e-12, no
-    # effect). On a canopy bay whose elements sit on the taut/wrinkled
-    # boundary the coupled loop can stall on a period-2 plateau, the bay
-    # switching mode between warm-started solves; 1e-8 (1e-4 strain) removed
-    # that on the Genetrix Hydra at 6 m/s and reproduced every state the
-    # default converges to (2026-11-18). Raising it toward 1e-6 starts to
-    # move the answer (~1 %).
-    "canopy_regularization": 1e-12,
     # -- inflatable tubes -----------------------------------------------
     # ``tube_stiffness_factor`` scales the whole fitted moment-curvature curve,
     # initial slope included, leaving its shape alone (see
@@ -1086,7 +1076,6 @@ def instantiate(
         name=CANOPY,
         wrinkling=bool(settings["canopy_wrinkling"]),
         slack_stiffness_ratio=float(settings["canopy_slack_stiffness_ratio"]),
-        regularization=float(settings["canopy_regularization"]),
     )
 
     model = StructuralModel(
