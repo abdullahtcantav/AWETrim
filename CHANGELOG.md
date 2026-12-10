@@ -2,6 +2,15 @@
 
 ## Unreleased
 
+### Cycle seed sizing tries the next margin when the curvature guard fails
+
+- `fit_periodic_cycle_config.py --size`: the sizing loop accepted the first margin
+  whose seed marched, and the curvature guard (`--curvature-limit`, 0.08 1/m) was
+  only checked afterwards, so a sized path just over the guard wrote no seed and
+  `run_cycle_power_curve.py` stopped at its start wind. A curvature failure now
+  counts like a failed march and the next of `SIZE_MARGINS` is tried (seen on a new
+  kite: margin 1.4 at 0.0823 1/m, 1.6 passes).
+
 ### Billow: extrapolation of the tube law below its range (2026-11-16)
 
 - **`structure.billow.tube_fit_min_diameter`** (new, default null = unchanged):
